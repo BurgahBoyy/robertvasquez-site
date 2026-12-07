@@ -304,7 +304,7 @@ h1,.sheet h2{font-weight:750!important;letter-spacing:-.025em!important;line-hei
     <p class="lead">Send me a problem. I'll send back a working solution.</p>
     <div class="cta">
       <button class="btn btn-ai" data-ask="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Ask Claude about me</button>
-      <button class="btn btn-g btn-big" data-open="problem">Send me a problem</button>
+      <button class="btn btn-g btn-big" data-open="contact">Get in touch</button>
     </div>
     <div class="alt">or ask<button data-ask="1">ChatGPT</button></div>
     <div class="toast" id="toast" role="status"></div>
@@ -377,10 +377,10 @@ const T=[
      card('Golf tournaments',['live','Live'],'Tourney','A tournament platform for a paying client: sign-ups, scoring and live payments.','tourneynow.com'),
      card('Finance',['live','In production'],'Document ingestion app','Built in 4 hours. Cut client onboarding from about 6 months to about 6 hours.'),
      card('Finance',['prog','In progress'],'Tessera','A personal finance app, in progress.')])}`},
- {id:'problem',art:IC.contact,t:'Send a problem',lay:'split rev form',body:()=>`<div class="tx"><div class="kick">Your problem</div><h2>Send it over. <br><span>I reply fast.</span></h2>
-    <p class="l">Fit or not, you'll hear back.</p></div>
-    <div class="vis fbox"><form class="rf" data-kind="problem" novalidate><div class="two"><label>Name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
-    <label>The problem<textarea name="notes" placeholder="What it is, who it's for, what done looks like"></textarea></label><label>A link, if you have one<input name="link" type="url" inputmode="url" placeholder="https://"></label>
+ {id:'contact',art:IC.contact,t:'Get in touch',lay:'split rev form',body:()=>`<div class="tx"><div class="kick">Get in touch</div><h2>Say hello. <br><span>I reply fast.</span></h2>
+    <p class="l">A question, an idea, or just hi.</p></div>
+    <div class="vis fbox"><form class="rf" data-kind="contact" novalidate><div class="two"><label>Name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
+    <label>Message<textarea name="notes" placeholder="What's on your mind"></textarea></label>
     <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <div><button class="btn btn-p send" type="submit">Send ${ar}</button></div><div class="fst" role="status"></div></form>
     <div class="done" hidden><h2 style="font-size:28px">Got it. I'll reply soon.</h2></div></div>`},
@@ -404,7 +404,7 @@ const SUBS={
     <div class="acts"><button class="btn btn-p" data-open="call">Book a call ${ar}</button>${back('why')}</div>`},
  bids:{parent:'why',lay:'c terms',body:()=>`<div class="kick">The bids</div><h2>206 bids. <br><span>Built before they asked.</span></h2>
     <dl class="tl">${row('Submitted','206 government bids.')}${row('With software','Many went in with a working prototype made for that buyer.')}${row('Why it matters','The buyer sees their software working before they choose.')}</dl>
-    <div class="acts"><button class="btn btn-p" data-open="problem">Send me a problem ${ar}</button>${back('why')}</div>`},
+    <div class="acts"><button class="btn btn-p" data-open="contact">Get in touch ${ar}</button>${back('why')}</div>`},
  pitch:{parent:'why',lay:'c terms',body:()=>`<div class="kick">Big Pitch Night</div><h2>First place. <br><span>Daymond John's room.</span></h2>
     <dl class="tl">${row('The event','Mindspace Miami\'s Big Pitch Night, October 2025, moderated by Daymond John.')}${row('The result','First place, out of five founders.')}${row('The pitch','An AI nutrition platform I founded.')}</dl>
     <div class="acts"><a class="btn btn-p" href="https://worldredeye.com/2025/10/mindspace-miamis-big-pitch-night-with-daymond-john/" target="_blank" rel="noopener">Read about it ${out}</a>${back('why')}</div>`}
@@ -524,10 +524,10 @@ function wireForm(f){const st=f.querySelector('.fst'),sb=f.querySelector('.send'
       if(!n||!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(m)){st.className='fst err';st.textContent='Add your name and email.';return}st.className='fst';st.textContent='';go(s1,s2)});
     f.querySelector('.pk-back').addEventListener('click',()=>go(s2,s1))}
   f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),l=(d.get('link')||'').trim(),no=(d.get('notes')||'').trim();
-    st.className='fst';if(call&&!f._slot){st.className='fst err';st.textContent='Pick a time.';return}if(!n||!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(m)||(!call&&!l&&no.length<2)){st.className='fst err';st.textContent=call?'Add your name and email.':'Add your name, email, and the problem.';return}
+    st.className='fst';if(call&&!f._slot){st.className='fst err';st.textContent='Pick a time.';return}if(!n||!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(m)||(!call&&!l&&no.length<2)){st.className='fst err';st.textContent=call?'Add your name and email.':'Add your name, email, and a message.';return}
     if((d.get('company')||'').trim()){f.hidden=true;f.parentNode.querySelector('.done').hidden=false;return}
     sb.disabled=true;st.textContent='Sending...';
-    fetch(FORM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({site:'solutions-build',name:n,email:m,company:'',message:'FROM robertvasquez.com (Rob\'s personal site)\n'+(call?'CALL BOOKED\nSlot: '+fmtDay(f._slot)+', '+fmtT(f._slot,ETZ)+' ET ('+f._slot.toISOString()+')\nTheir time zone: '+Intl.DateTimeFormat().resolvedOptions().timeZone+'\n':'PROBLEM\n')+(l?'Link: '+l+'\n':'')+no})})
+    fetch(FORM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({site:'solutions-build',name:n,email:m,company:'',message:'FROM robertvasquez.com (Rob\'s personal site)\n'+(call?'CALL BOOKED\nSlot: '+fmtDay(f._slot)+', '+fmtT(f._slot,ETZ)+' ET ('+f._slot.toISOString()+')\nTheir time zone: '+Intl.DateTimeFormat().resolvedOptions().timeZone+'\n':'MESSAGE\n')+(l?'Link: '+l+'\n':'')+no})})
     .then(()=>({status:204}))
     .then(r=>{if(r.status==204){f.hidden=true;const dn=f.parentNode.querySelector('.done');if(call){dn.querySelector('.bk').textContent=fmtDay(f._slot)+' at '+fmtT(f._slot,ETZ)+' ET. The invite comes to '+m+'.'}dn.hidden=false}else if(r.status==429)throw 'Too many messages from here. Try again in an hour.';else throw 0})
     .catch(x=>{sb.disabled=false;st.textContent=typeof x=='string'?x:'That didn\'t send. Try again in a minute.'})})}
