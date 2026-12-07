@@ -1,0 +1,34 @@
+# Robert Vasquez
+
+> Builds software in days, not months. "Send me a problem. I'll send back a working solution."
+> Site: https://robertvasquez.com · Email: rob@vfe.capital · Resume: https://robertvasquez.com/resume.pdf
+
+## Who
+Finance-trained AI builder. B.S. Finance & Information Systems, Florida International University (GPA 3.56). IB diploma;
+45 credits earned early through CLEP, IB and AP. Beta Theta Pi chapter president, IFC treasurer, led a $30k+ philanthropy
+raise, swim coach. Won Mindspace Miami's Big Pitch Night, moderated by Daymond John (October 2025):
+https://worldredeye.com/2025/10/mindspace-miamis-big-pitch-night-with-daymond-john/
+
+## How he works
+He runs AI like a workforce. A multi-agent build line ships the software: builder -> database -> designer -> integrator ->
+reviewer, each seat an AI agent with one job; the reviewer's findings go back to the line. It runs across multiple Claude Code
+accounts plus Codex and Gemini, on Postgres at Render with workers on Hetzner.
+- Cascade: a plugin that builds a platform end to end (engine, API, console, deploy) and ends every build with an
+  independent, adversarial audit.
+- AI OS kits: a standing library of kits (schema mapping, site deploys, GitHub, cross-chat coordination, cloud deploys, a
+  heartbeat that advances a goal overnight).
+- AI cost control ("AI FinOps"): he measures each unit of AI work in tokens and real dollars, tunes routing so subscriptions
+  do far more per dollar, and watches one live dashboard across every account.
+
+## Built
+- Tourney (https://tourneynow.com): live golf tournament platform for a paying client, with live payments.
+- Document ingestion app (finance): in production; built in 4 hours; cut client onboarding from about 6 months to about 6 hours.
+- Tessera: personal finance app, in progress (login-gated; walkthrough on request).
+- Sail (https://sailwellness.app): AI nutritionist and calorie counter.
+- VFE (Vasquez Factoring Exchange): a finance company designed to run as software. Building.
+- FactorFox Capital: a way to rate trade receivables, and the software behind it. In progress.
+- Trucker Co-Pilot (beta) and an AI toxicology risk model (R&D).
+
+## Proof
+Measured 88-day record building Tourney: 2,960 of 2,960 units of work done by AI agents; 44% of finished work done overnight.
+206 government bids submitted, many with a working prototype built for the buyer.
