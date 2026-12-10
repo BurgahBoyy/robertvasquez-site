@@ -537,10 +537,11 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);(SUBS[k]||T.fi
 
 /* DOT SEA: the live site's sea of points, in electric blue, under the dock */
 const cv=$('#sea'),cx=cv.getContext('2d');let W,H,CH,DPR,t=0,x=0,y=0,tx=0,ty=0;
-function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*DPR;CH=innerHeight;H=cv.height=CH*DPR}
+/* layout viewport, not innerWidth/innerHeight: a pinch zoom shrinks those and moved the sea against the page (Rob 12-10) */
+const LV=document.documentElement;let VW;function size(){DPR=Math.min(2,devicePixelRatio||1);VW=LV.clientWidth;CH=LV.clientHeight;W=cv.width=VW*DPR;H=cv.height=CH*DPR}
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
-function sea(){cx.clearRect(0,0,W,H);const vw=innerWidth,f=Math.min(vw,700)*.85,tl=tiles.getBoundingClientRect(),hz=Math.max(CH*.55,tl.top+tl.height*.2)+y*24;
+function sea(){cx.clearRect(0,0,W,H);const vw=VW,f=Math.min(vw,700)*.85,tl=tiles.getBoundingClientRect(),hz=Math.max(CH*.55,tl.top+tl.height*.2)+y*24;
   for(let z=600;z>=30;z-=7){for(let X=-900;X<=900;X+=14){
     const Y=Math.sin(X*.02+t*1.2)*9+Math.cos(z*.035-t*.9)*11+Math.sin((X*.6+z)*.012+t*.5)*7,k=f/z,px=vw/2+(X-x*80)*k,py=hz+(55+Y)*k*.9;
     if(px<-10||px>vw+10||py>CH+10)continue;
